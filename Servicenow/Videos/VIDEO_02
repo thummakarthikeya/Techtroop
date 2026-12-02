@@ -1,1 +1,6 @@
-
+we are going to learn 
+--->User Administration:
+user : who can access instance 
+groups : collection of users
+roles : It restricts applications/modules access
+Elevated roles
