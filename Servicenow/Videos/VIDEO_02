@@ -13,3 +13,33 @@ t@SQNnw(bEWJW6OwE$%R2_F!SLsFP=eb:oLVadoJ%<#z8w@a?h.
 
 
 Anime@1001
+
+
+
+
+1. Administrator creates employee accounts: The administrator can create employee user accounts (User IDs) in ServiceNow.
+
+2. Employee has access to the platform: An employee can log in to ServiceNow, but their access is restricted according to their
+    assigned roles and permissions.
+
+3. Employee Portal: Employees can use the Employee Center (portal) to raise requests, report issues, track tickets, etc.
+
+
+
+Remember this:
+| Feature               | Employee   | Administrator |
+| --------------------- | ---------- | ------------- |
+| Login                 | Yes        | Yes           |
+| Employee Portal       | Yes        | Yes           |
+| Raise Tickets         | Yes        | Yes           |
+| View / Manage Tickets | Limited    | Yes           |
+| Create Users          | Usually No | Yes           |
+| Configure Workflows   | No         | Yes           |
+| Manage Roles          | No         | Yes           |
+
+
+
+One important point: The platform interface is not necessarily different for employees and administrators. They can access the 
+same ServiceNow instance, but what they can see and do depends on their roles and permissions.
+
+4. Administrator Platform: Administrators have additional permissions to configure ServiceNow, manage users, tables, workflows, roles, and other settings.
