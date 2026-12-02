@@ -1,1 +1,59 @@
 
+Intro: 
+go to : developer.servicenow.com
+
+go to : after entering in it sign up and start building .
+
+go to : fill all the details and create a password 
+
+now signup : now we will get a email -> click on verify email .
+
+go to : exit the web page and again sign in now.
+
+go to : enter id and password.
+
+go to :  click on developer oriented IDE.
+
+go to : click on developer and check box down and finish setup.
+
+go to : u will see a request Instance button click on it .
+
+now after few seconds : u will get a pop up (your instance is ready ).
+
+go to : click on open instance.
+
+now instance is opened : u will see a website where it shows a page, and in that page only we are going to learn everything , and do wverything.
+
+--> it is a copy of real time instance <---
+
+Actually : in real time we will have a paid instance , but this is a just a copy so it is free. even u can see in the url we see number at the start (if it is a real we will see a company name instead of it).
+
+Actually : every company has its own instance.
+
+Lets Explore : in servicenow we have multiple user Interfaces : 
+                      1)Platform interface -----(main)---in this we have all configuration , costomization, DB access.(it is for developers). (URL)
+                      2)Portal interface ---------------- it is for End users (employee who rase the tickets).(URL/sp)used to access service portal 
+                      3) Mobile Interface.----------------it is for End users (employee who rase the tickets).
+
+
+if any employee want to rase a ticked of a developer want to check the issue we can check in the "insidents" 
+
+after clicking it we can see all the insidents rased.
+
+
+-->now insidents(application)
+          inside insidents we have modules.
+
+
+
+
+service Portal : 
+-------------------
+
+we have request: here we can rase a ticket
+
+we have knowladge : here we will get all the information 
+
+-->after rasing the request we can see that request in the platform interface(admin) using that id.
+
+--> now open that request in the platform interface and aprove the request by right click 
