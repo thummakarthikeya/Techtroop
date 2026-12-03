@@ -29,5 +29,13 @@ Example: An admin impersonates Arun to check what Arun can access and whether hi
 
 
 3)Check the possibility to add roles to users and groups check the behaviour?
--->
+-->Correct steps
+            1. Create a group: ServiceNow Support.
+            2. Add 3 people: Add them as members of this group.
+            3. Assign roles to the group: Add ITIL and ITIL_ADMIN.
+            4. Role inheritance: All 3 members inherit those roles automatically.
 
+
+
+
+4)
