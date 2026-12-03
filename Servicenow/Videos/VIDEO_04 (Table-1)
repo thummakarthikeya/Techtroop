@@ -1,1 +1,8 @@
+Table Administration :
+  in this we will learn how to create how the database of servicenow is designed.
 
+  Database : collection of tables
+
+  Tables : collection of columns and rows
+
+our entire servicenow is build with froms and tables 
