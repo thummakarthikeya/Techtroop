@@ -1,0 +1,375 @@
+# User Administration in ServiceNow
+------------------------------------
+
+
+
+
+## 1. Introduction
+-------------------
+User Administration in ServiceNow is used to manage **Users, Groups, Roles, and Permissions**.
+
+It helps provide secure access, organize users, and manage their work within the ServiceNow platform.
+
+Main topics:
+- Users
+- Groups
+- Roles
+
+---
+
+## 2. Users
+
+A **User** is a person who can access a ServiceNow instance.
+
+### Creation of a User Account
+
+1. Navigate to **All → User Administration → Users**.
+2. Click **New**.
+3. Fill in the required details.
+4. Create a unique User ID for the user's login.
+5. Click **Submit**.
+
+**Table Name:** `sys_user`
+
+---
+
+## 3. Groups
+
+A **Group** is a collection of users who share a common purpose or perform similar tasks.
+
+Groups help organize users and assign work to multiple people.
+
+### Examples of Group Activities
+
+- Approving change requests.
+- Resolving incidents.
+- Sending email notifications.
+- Working on tasks and work orders.
+
+### Creation of a Group
+
+1. Navigate to **All → User Administration → Groups**.
+2. Click **New**.
+3. Fill in the required details.
+4. Click **Submit**.
+
+**Table Name:** `sys_user_group`
+
+---
+
+## 4. Roles
+
+A **Role** is a collection of permissions that defines what a user can access or perform in ServiceNow.
+
+- Permissions are assigned to roles.
+- Roles are assigned to users or groups.
+- Roles control access to different features and activities.
+
+### Creation of Roles
+
+1. Navigate to **All → User Administration → Roles**.
+2. Click **New**.
+3. Fill in the required details.
+4. Save the record.
+
+**Table Name:** `sys_user_role`
+
+### Assign a Role to a User
+
+1. Navigate to **All → User Administration → Users**.
+2. Open the required user record.
+3. Find the **Roles** related list.
+4. Click **Edit**.
+5. Select the desired roles from the Collection list.
+6. Click **Add**.
+7. Click **Save**.
+
+### Assign a Role to a Group
+
+1. Navigate to **All → User Administration → Groups**.
+2. Open the required group.
+3. Find the **Roles** related list.
+4. Click **Edit**.
+5. Select the desired roles.
+6. Click **Add**.
+7. Click **Save**.
+
+---
+
+## 5. Delegating Roles
+
+**Delegating Roles** means allowing another user to perform certain activities on your behalf.
+
+- The user who assigns the delegation is called the **Delegator**.
+- The user who receives the delegation is called the **Proxy**.
+- Delegation can be for a specific period or an indefinite period.
+
+**Example:** If a manager is absent, another user can handle delegated approvals on their behalf.
+
+---
+
+## 6. Department
+
+A **Department** is used to categorize users, groups, and assets based on their organizational department.
+
+We can create departments and assign users to them.
+
+### Creation of a Department
+
+1. Navigate to **All → User Administration → Departments**.
+2. Click **New** to create a record.
+3. Fill in the required details.
+4. Save the record.
+
+**Table Name:** `cmn_department`
+
+---
+
+## 7. Company
+
+A **Company** represents an organization that you do business with, such as:
+
+- Vendors
+- Manufacturers
+- Customers
+
+Companies help categorize users, groups, and assets based on their organization.
+
+### Creation of a Company
+
+1. Navigate to **All → User Administration → Companies**.
+2. Click **New**.
+3. Fill in the required details.
+4. Save the record.
+
+**Table Name:** `core_company`
+
+---
+
+## 8. Group Member
+
+A **Group Member** is a user who belongs to a particular group in ServiceNow.
+
+Group members can receive tasks and work items assigned to their group.
+
+A group member may have different roles, such as:
+- Manager
+- Member
+- Leader
+
+**Table Name:** `sys_user_grmember`
+
+---
+
+## 9. Elevated Privilege
+
+An **Elevated Privilege** allows a user to temporarily activate additional permissions for certain roles.
+
+Some roles require users to manually elevate their privileges before using them.
+
+### Important Points
+
+- The role table contains an **Elevated Privilege** checkbox.
+- If this checkbox is enabled, users assigned that role must elevate it before using the role.
+- `security_admin` is an example of an OOB (Out-of-Box) elevated role.
+- The `security_admin` role is used to access security-related administrative features.
+
+### Procedure to Use Elevated Roles
+
+1. Click your profile picture or initials in the Banner Frame.
+2. Select **Elevate Role**.
+3. Choose the required role.
+4. Click **OK**.
+
+The elevated privileges apply to the current session. They end when you log out.
+
+---
+
+## 10. Impersonating Users
+
+**Impersonation** allows an administrator or a user with the impersonator role to temporarily act as another user.
+
+It is mainly used for testing and troubleshooting.
+
+### Important Points
+
+- We can test the instance from another user's perspective.
+- We do not need to know the other user's password.
+- The administrator can see what the impersonated user can access and perform.
+
+### Procedure to Impersonate a User
+
+1. In the Banner Frame, click your username to open the user menu.
+2. Select **Impersonate User**.
+3. Select a user from the Recent Impersonations list or search for another user.
+4. Click **Impersonate User**.
+
+### How to Stop Impersonation
+
+1. Click your username in the Banner Frame.
+2. Open the user menu.
+3. Select **End Impersonation**.
+
+### How to Impersonate Another User
+
+While impersonating a user:
+
+1. Click the current username.
+2. Open the user menu.
+3. Select **Impersonate Another User**.
+4. Choose another user.
+
+---
+
+# 11. Practical Requirements / Lab Tasks
+
+### Task 1: Create Users and Groups
+
+1. Create **10 User Accounts**.
+2. Create two groups:
+   - `InfoTech_internal`
+   - `InfoTech_External`
+
+### Task 2: Create and Assign Roles
+
+Create two roles:
+
+- `InfoTech`
+- `InfoTech_elevate`
+
+Requirements:
+
+1. Assign change application access to the `InfoTech` role.
+2. Assign problem application access to the `InfoTech_elevate` role.
+3. Enable the **Elevated Privilege** checkbox for `InfoTech_elevate`.
+4. Assign the `InfoTech` role to the first group (`InfoTech_internal`).
+5. Assign the `InfoTech_elevate` role to the second group (`InfoTech_External`).
+6. Log in using different group users and test how the roles work.
+
+### Task 3: Locked-Out Functionality
+
+1. Open a user record.
+2. Find the **Locked out** checkbox.
+3. Enable it and save the record.
+4. Check the user's login functionality.
+
+### Task 4: Create Roles and Use Contains Roles
+
+Create two roles:
+
+- `InfoTech_chg`
+- `InfoTech_prb`
+
+Requirements:
+
+1. Assign change application access to `InfoTech_chg`.
+2. Assign problem application access to `InfoTech_prb`.
+3. Create another role named `InfoTech_itsm`.
+4. Open the `InfoTech_itsm` role.
+5. Find the **Contains Roles** related list.
+6. Add `InfoTech_chg` and `InfoTech_prb` to it.
+7. Assign `InfoTech_itsm` to a user.
+8. Test whether the user receives the permissions of both contained roles.
+
+### Task 5: Impersonation
+
+Observe and test the impersonation functionality.
+
+---
+
+# 12. Interview Questions and Answers
+
+### 1. What is a User and what is its table name?
+
+**Answer:** A user represents a person who can access a ServiceNow instance. A user record contains details about the person and their access.
+
+Table Name: `sys_user`
+
+### 2. What is a Group and what is its table name?
+
+**Answer:** A group is a collection of users who share a common purpose. Groups help organize users and assign tasks to multiple people.
+
+Table Name: `sys_user_group`
+
+### 3. What is a Role and what is its table name?
+
+**Answer:** A role defines the permissions and access a user has in ServiceNow.
+
+Table Name: `sys_user_role`
+
+### 4. What is the best practice for assigning roles to users?
+
+**Answer:** ServiceNow recommends assigning roles through groups instead of directly assigning roles to individual users whenever possible.
+
+We can assign roles to a group and add users to that group. The users can then inherit the group's roles.
+
+This makes user access easier to manage.
+
+### 5. What is Impersonation?
+
+**Answer:** Impersonation allows an administrator or a user with the impersonator role to temporarily act as another authenticated user for testing purposes.
+
+### 6. What is Elevated Privilege?
+
+**Answer:** Elevated privileges allow a user to activate additional permissions for specific roles when required.
+
+For example, a user may need to elevate the `security_admin` role before performing certain security-related administrative activities.
+
+### 7. What is an OOB Elevated Role?
+
+**Answer:** OOB stands for Out-of-Box. These are roles provided by ServiceNow by default.
+
+The `security_admin` role is an example of an OOB elevated role. Users must manually elevate it before accessing its restricted features.
+
+### 8. What is a Locked-Out User Account?
+
+**Answer:** A locked-out user account is an account that is prevented from logging in.
+
+We can check this functionality using the **Locked out** checkbox in the user record.
+
+### 9. Can we add a user to multiple groups?
+
+**Answer:** Yes. A user can belong to multiple groups.
+
+For example, one user can be a member of both `InfoTech_internal` and `InfoTech_External`.
+
+Each group can have different roles and responsibilities.
+
+### 10. What does Contains Roles mean?
+
+**Answer:** Contains Roles is used to add other roles inside a role.
+
+For example, if `InfoTech_itsm` contains `InfoTech_chg` and `InfoTech_prb`, a user assigned `InfoTech_itsm` can inherit the permissions of both roles.
+
+### 11. Which application is visible to everyone in ServiceNow and why?
+
+**Answer:** The Self-Service application is generally available to users because basic self-service features are not restricted to a specific administrative role.
+
+---
+
+# 13. Important Table Names – Quick Revision
+
+| Module | Table Name |
+|---|---|
+| Users | `sys_user` |
+| Groups | `sys_user_group` |
+| Roles | `sys_user_role` |
+| Group Members | `sys_user_grmember` |
+| Departments | `cmn_department` |
+| Companies | `core_company` |
+
+---
+
+# 14. Quick Revision
+
+- **User:** A person who accesses ServiceNow.
+- **Group:** A collection of users.
+- **Role:** Defines permissions.
+- **Group Member:** A user belonging to a group.
+- **Delegator:** The person who delegates.
+- **Proxy:** The person who receives the delegation.
+- **Department:** Categorizes users based on departments.
+- **Company:** Represents an organization.
+- **Elevated Privilege:** Allows temporary activation of additional permissions.
+- **Impersonation:** Allows an authorized user to act as another user.
+- **Contains Roles:** Allows one role to include other roles.
