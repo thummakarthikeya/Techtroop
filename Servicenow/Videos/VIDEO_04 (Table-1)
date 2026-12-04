@@ -1,8 +1,33 @@
 Table Administration :
-  in this we will learn how to create how the database of servicenow is designed.
+  in this we will learn how servicenow has created his backend.
 
   Database : collection of tables
 
   Tables : collection of columns and rows
 
 our entire servicenow is build with froms and tables 
+
+
+
+
+
+Parent Tables :||||||||||||||||||||| CHILD Tables
+---------------------------------------------------
+Task -- -----------------------incident,problem, change,request
+configuration item------------
+
+
+
+Child Tables :
+---------------
+
+
+
+
+
+
+
+
+
+
+
