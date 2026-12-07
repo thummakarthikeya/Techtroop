@@ -1,0 +1,27 @@
+1. What is the application in ServiceNow?
+
+Ans: Collection of modules.
+
+2. How can we restrict users from seeing an application and module?
+
+Ans: We can give roles to access a specific application and module.
+
+3. Table name for application?
+
+Ans: sys_app_application
+
+4. Link types in modules?
+
+Ans:
+- New Record
+- List of Records
+- Single Record
+- Run a Report
+- Separators
+5. Can you explain what a scoped application is in ServiceNow?
+
+Ans: In ServiceNow, a scoped application is a container for customization and configuration changes that are created and maintained separately from the global application. It allows developers to create and manage their own set of modules, tables, and other elements without affecting the global application or other scoped applications.
+
+6. What are the benefits of using scoped applications in ServiceNow?
+
+Ans: Scope protects an application, its files, and its data from conflicts with other applications.
