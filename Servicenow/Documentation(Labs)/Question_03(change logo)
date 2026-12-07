@@ -20,3 +20,94 @@ System properties --> Basic Configuration UI 16 ---> open it -->you will see the
 | Manage users and roles | Yes          | No                     | No, not by default       | No                    |
 | Configure applications | Yes          | No                     | Limited ITSM privileges  | No                    |
 | Full CMDB control      | Yes          | Limited by permissions | Yes                      | No                    |
+
+
+
+
+
+Here is a **ServiceNow Backend Table Names Cheat Sheet** for your practical training. You can use these names to search tables directly.
+
+## **1. User Administration**
+
+| Functionality             | Backend table name       |
+| ------------------------- | ------------------------ |
+| Users                     | `sys_user`               |
+| Groups                    | `sys_user_group`         |
+| User – Group relationship | `sys_user_grmember`      |
+| Roles                     | `sys_user_role`          |
+| User – Role relationship  | `sys_user_has_role`      |
+| Role inheritance          | `sys_user_role_contains` |
+| Delegates                 | `sys_user_delegate`      |
+
+## **2. Organization**
+
+| Functionality | Backend table name |
+| ------------- | ------------------ |
+| Companies     | `core_company`     |
+| Departments   | `cmn_department`   |
+| Locations     | `cmn_location`     |
+
+## **3. ITSM Applications**
+
+| Functionality   | Backend table name |
+| --------------- | ------------------ |
+| Task            | `task`             |
+| Incidents       | `incident`         |
+| Problems        | `problem`          |
+| Changes         | `change_request`   |
+| Requests        | `sc_request`       |
+| Requested Items | `sc_req_item`      |
+| Catalog Tasks   | `sc_task`          |
+| Knowledge       | `kb_knowledge`     |
+
+## **4. System Administration**
+
+| Functionality        | Backend table name    |
+| -------------------- | --------------------- |
+| Tables               | `sys_db_object`       |
+| Dictionary / Fields  | `sys_dictionary`      |
+| Application Menus    | `sys_app_application` |
+| Modules              | `sys_app_module`      |
+| Access Control (ACL) | `sys_security_acl`    |
+| System Properties    | `sys_properties`      |
+| Update Sets          | `sys_update_set`      |
+| Scheduled Jobs       | `sysauto`             |
+
+## **5. CMDB**
+
+| Functionality         | Backend table name     |
+| --------------------- | ---------------------- |
+| Configuration Items   | `cmdb_ci`              |
+| Computers             | `cmdb_ci_computer`     |
+| Servers               | `cmdb_ci_server`       |
+| Network Devices       | `cmdb_ci_netgear`      |
+| Business Applications | `cmdb_ci_business_app` |
+
+## **6. Important concepts to practise**
+
+| Concept     | What to practise                |
+| ----------- | ------------------------------- |
+| Users       | Create and update users         |
+| Groups      | Create groups and add users     |
+| Roles       | Create and assign roles         |
+| Companies   | Create company records          |
+| Departments | Create department records       |
+| Locations   | Create location records         |
+| Tables      | Create custom tables            |
+| Dictionary  | Explore field types             |
+| Modules     | Configure module visibility     |
+| ACL         | Control record and field access |
+
+**Important:** Admin, ITIL, ITIL_ADMIN and ESS are user access configurations/role combinations, not four separate user tables. They all use `sys_user`.
+
+### **How to open any backend table**
+
+Use this format in your browser:
+
+```
+https://YOUR_INSTANCE.service-now.com/sys_user_list.do
+```
+
+Just replace `sys_user` with the table name you want to explore.
+
+**My suggestion:** Practise the first three sections thoroughly. They will give you a strong foundation in ServiceNow administration.
